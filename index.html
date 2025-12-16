@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>راما مجدي الصبّاغ | مرشدة نفسية وأسرية</title>
+    
+    <!-- استيراد خط 'تجوال' ليكون الخط عصرياً وواضحاً -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة أيقونات FontAwesome لإضافة لمسة جمالية -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =========================================
+           1. إعدادات التصميم الأساسية (Design System)
+           ========================================= */
+        :root {
+            /* لوحة الألوان الوردية المريحة */
+            --primary-pink: #d63384;      /* وردي غني للعناصر الأساسية */
+            --soft-pink: #fce7f3;         /* وردي فاتح جداً للخلفيات */
+            --dark-text: #4a4a4a;         /* رمادي غامق للنصوص لراحة العين */
+            --white: #ffffff;
+            --gradient-bg: linear-gradient(135deg, #fff0f6 0%, #fff 100%);
+            --shadow: 0 10px 30px rgba(214, 51, 132, 0.15);
+            --transition: all 0.4s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--gradient-bg);
+            color: var(--dark-text);
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        /* تنسيق شريط التمرير */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #fff; }
+        ::-webkit-scrollbar-thumb { background: var(--primary-pink); border-radius: 5px; }
+
+        /* خلفية الكانفاس (أوراق الورد المتساقطة) */
+        #petalsCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1; /* خلف المحتوى */
+            pointer-events: none;
+        }
+
+        /* =========================================
+           2. الهيدر وشريط التنقل (Navbar)
+           ========================================= */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            padding: 15px 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-pink);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-pink);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            right: 0;
+            background: var(--primary-pink);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+
+        .menu-btn { display: none; font-size: 1.5rem; cursor: pointer; color: var(--primary-pink); }
+
+        /* =========================================
+           3. الصفحة الرئيسية (Hero Section)
+           ========================================= */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin: 20px 0 10px;
+            color: var(--primary-pink);
+            font-weight: 800;
+        }
+
+        .hero-content h2 {
+            font-size: 1.5rem;
+            color: #666;
+            font-weight: 400;
+            margin-bottom: 30px;
+        }
+
+        .profile-wrapper {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--white);
+            box-shadow: var(--shadow);
+            position: relative;
+            z-index: 2;
+            transition: var(--transition);
+        }
+        
+        .profile-wrapper:hover .profile-img {
+            transform: scale(1.05);
+        }
+
+        /* دائرة زخرفية خلف الصورة */
+        .profile-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -10px; left: -10px; right: -10px; bottom: -10px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary-pink), transparent);
+            z-index: 1;
+            animation: spin 10s linear infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        .main-btn {
+            display: inline-block;
+            background: var(--primary-pink);
+            color: white;
+            padding: 12px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.3);
+            transition: var(--transition);
+        }
+
+        .main-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(214, 51, 132, 0.5);
+        }
+
+        /* =========================================
+           4. الأقسام العامة (General Sections)
+           ========================================= */
+        section { padding: 80px 0; }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-pink);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '🌸';
+            display: block;
+            font-size: 1.5rem;
+            margin-top: -10px;
+        }
+
+        /* =========================================
+           5. قسم نبذة عني (About)
+           ========================================= */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .bio-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border-right: 5px solid var(--primary-pink);
+        }
+
+        .cert-list li {
+            list-style: none;
+            margin-bottom: 12px;
+            padding-right: 25px;
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        .cert-list li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: var(--primary-pink);
+            font-weight: bold;
+        }
+
+        .counters-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .counter-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .counter-card:hover { transform: translateY(-5px); background: var(--soft-pink); }
+        .counter-num { font-size: 1.8rem; font-weight: bold; color: var(--primary-pink); display: block; }
+        .counter-label { font-size: 0.9rem; color: #666; }
+
+        /* =========================================
+           6. ما يميزني (Features)
+           ========================================= */
+        .features-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .feature-item {
+            background: rgba(255,255,255,0.8);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(214, 51, 132, 0.1);
+            transition: var(--transition);
+        }
+
+        .feature-item:hover {
+            background: white;
+            box-shadow: var(--shadow);
+            border-color: var(--primary-pink);
+            transform: scale(1.02);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-pink);
+        }
+
+        /* =========================================
+           7. الإنجازات (Achievements)
+           ========================================= */
+        .timeline-card {
+            background: white;
+            margin-bottom: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            border-right: 4px solid var(--primary-pink);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: var(--transition);
+        }
+
+        .timeline-card:hover {
+            transform: translateX(-10px);
+            background: #fff0f6;
+        }
+
+        .achieve-icon {
+            font-size: 1.5rem;
+            color: var(--primary-pink);
+            background: #fce7f3;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* =========================================
+           8. المهارات (Skills)
+           ========================================= */
+        .skills-wrapper {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .skill-group { margin-bottom: 25px; }
+        
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .progress-bg {
+            background: #eee;
+            height: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--primary-pink);
+            width: 0; /* للأنيميشن */
+            border-radius: 10px;
+            transition: width 1.5s ease-in-out;
+            position: relative;
+        }
+        
+        /* تأثير لمعان على شريط التقدم */
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(45deg, rgba(255,255,255,0.2) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0.2) 75%, transparent 75%, transparent);
+            background-size: 20px 20px;
+            animation: moveStripe 1s linear infinite;
+        }
+
+        @keyframes moveStripe { 0% { background-position: 0 0; } 100% { background-position: 20px 20px; } }
+
+        /* =========================================
+           9. التواصل (Contact)
+           ========================================= */
+        .contact-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .contact-btn {
+            background: #f8f9fa;
+            border: 2px solid var(--primary-pink);
+            color: var(--primary-pink);
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            margin: 10px;
+        }
+
+        .contact-btn:hover {
+            background: var(--primary-pink);
+            color: white;
+        }
+
+        /* =========================================
+           10. متطلبات إضافية وموبايل
+           ========================================= */
+        #backToTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary-pink);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 99;
+        }
+
+        #backToTop.show { opacity: 1; bottom: 30px; }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 0.9rem;
+            margin-top: 50px;
+        }
+
+        /* تجاوب الموبايل */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                right: 0;
+                width: 100%;
+                background: white;
+                padding: 20px;
+                text-align: center;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.05);
+            }
+            .nav-links.active { display: flex; }
+            .menu-btn { display: block; }
+            
+            .about-grid, .counters-grid { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 2.2rem; }
+            .contact-btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- خلفية الكانفاس (أوراق الورد) -->
+    <canvas id="petalsCanvas"></canvas>
+
+    <!-- شريط التنقل -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-brain"></i> راما الصبّاغ
+                </div>
+                <div class="menu-btn" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home" class="active">الرئيسية</a></li>
+                    <li><a href="#about">عني</a></li>
+                    <li><a href="#features">مميزاتي</a></li>
+                    <li><a href="#achievements">إنجازاتي</a></li>
+                    <li><a href="#skills">مهاراتي</a></li>
+                    <li><a href="#contact">تواصل معي</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- الصفحة الرئيسية -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <div class="profile-wrapper">
+                <img src="https://www2.0zz0.com/2025/12/16/12/462274987.jpeg" alt="راما الصباغ" class="profile-img">
+            </div>
+            <h1>راما مجدي الصبّاغ</h1>
+            <h2>مرشدة نفسية وأسرية | دمج التقنية بالإرشاد</h2>
+            <a href="#contact" class="main-btn">تواصل معي الآن <i class="fas fa-paper-plane"></i></a>
+        </div>
+    </section>
+
+    <!-- نبذة تعريفية -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>نبذة تعريفية</h2>
+            </div>
+            <div class="about-grid">
+                <!-- اليمين: معلومات وتفاصيل -->
+                <div class="bio-box">
+                    <p style="margin-bottom: 20px;">
+                        أنا راما مجدي الصبّاغ، مرشدة نفسية وأسرية شابة وطموحة من محافظة عجلون. أؤمن بأن الإرشاد النفسي يجب أن يواكب العصر، لذا أسعى لدمج التكنولوجيا والذكاء الاصطناعي في العملية الإرشادية لتقديم أفضل دعم ممكن.
+                    </p>
+                    <h3 style="color: var(--primary-pink); margin-bottom: 10px;">📜 الشهادات والدورات:</h3>
+                    <ul class="cert-list">
+                        <li>تعلم اللغة الإنجليزية بذكاء مع أدوات الترجمة الرقمية.</li>
+                        <li>دورة إعداد المحترفين للعمل الحر (Freelancing).</li>
+                        <li>الرخصة الدولية لقيادة الحاسوب (ICDL).</li>
+                        <li>الاقتصاد الأخضر وريادة الأعمال الخضراء (Green Economy & AI).</li>
+                        <li>تدريب متخصص على منصات الذكاء الاصطناعي.</li>
+                        <li>تعديل وإدخال بيانات مع مؤسسة DOT Jordan.</li>
+                    </ul>
+                </div>
+
+                <!-- اليسار: عدادات -->
+                <div class="counters-grid">
+                    <div class="counter-card">
+                        <span class="counter-num">جامعة عجلون الوطنية</span>
+                        <span class="counter-label">بكالوريوس إرشاد نفسي</span>
+                    </div>
+                    <div class="counter-card">
+                        <span class="counter-num">20</span>
+                        <span class="counter-label">العمر (سنة)</span>
+                    </div>
+                    <div class="counter-card">
+                        <span class="counter-num">10+</span>
+                        <span class="counter-label">مبادرات تطوعية</span>
+                    </div>
+                    <div class="counter-card">
+                        <span class="counter-num">10+</span>
+                        <span class="counter-label">دورات وخبرات</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ما يميزني -->
+    <section id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>ما الذي يميزني؟</h2>
+            </div>
+            <div class="features-container">
+                <div class="feature-item">
+                    <i class="fas fa-comments feature-icon"></i>
+                    <h3>أسلوب قريب للقلب</h3>
+                    <p>تبسيط المفاهيم النفسية المعقدة باللهجة المحلية وبأسلوب شبابي يصل للجميع.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-robot feature-icon"></i>
+                    <h3>الدمج التقني</h3>
+                    <p>استخدام أدوات التصميم والمواقع لخدمة الصحة النفسية بشكل مبتكر.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-users feature-icon"></i>
+                    <h3>تفاعل حقيقي</h3>
+                    <p>خلق أثر ملموس وتفاعل قوي خلال الورشات التدريبية.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-bolt feature-icon"></i>
+                    <h3>سريعة التعلم</h3>
+                    <p>شغف دائم باكتساب المهارات الجديدة والتكيف مع التكنولوجيا.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-video feature-icon"></i>
+                    <h3>حضور قوي</h3>
+                    <p>القدرة على التحدث أمام الكاميرا وصناعة محتوى توعوي مؤثر.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-hands-helping feature-icon"></i>
+                    <h3>روح الفريق</h3>
+                    <p>مهارات قيادية وقدرة عالية على العمل ضمن فريق وتنظيمه.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الإنجازات -->
+    <section id="achievements">
+        <div class="container">
+            <div class="section-title">
+                <h2>أهم الإنجازات</h2>
+            </div>
+            
+            <div class="timeline-card">
+                <div class="achieve-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                <div>
+                    <h3>تدريبات مؤثرة</h3>
+                    <p>المشاركة الفعالة في تقديم ورشات عمل وتدريبات نفسية في عدة محافظات.</p>
+                </div>
+            </div>
+
+            <div class="timeline-card">
+                <div class="achieve-icon"><i class="fas fa-laptop-code"></i></div>
+                <div>
+                    <h3>الاحترافية الرقمية</h3>
+                    <p>إتقان تام للحاسوب (Word – Excel – PowerPoint) واستخدام أدوات الذكاء الاصطناعي باحتراف لخدمة العمل.</p>
+                </div>
+            </div>
+
+            <div class="timeline-card">
+                <div class="achieve-icon"><i class="fas fa-file-alt"></i></div>
+                <div>
+                    <h3>العمل الإداري والإرشادي</h3>
+                    <p>مهارة عالية في كتابة التقارير، تحليل البيانات الأساسية، وإعداد خطط إرشادية متكاملة.</p>
+                </div>
+            </div>
+
+            <div class="timeline-card">
+                <div class="achieve-icon"><i class="fas fa-crown"></i></div>
+                <div>
+                    <h3>عضويات فاعلة</h3>
+                    <p>عضو نشط في مؤسسة ولي العهد ومراكز الشباب، مع خبرة في قيادة الفرق التطوعية.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- المهارات -->
+    <section id="skills">
+        <div class="container">
+            <div class="section-title">
+                <h2>المهارات</h2>
+            </div>
+            <div class="skills-wrapper">
+                
+                <div class="skill-group">
+                    <div class="skill-info">
+                        <span><i class="fas fa-headset"></i> التواصل الفعال والإرشاد</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="progress-bg"><div class="progress-bar" style="width: 0" data-width="95%"></div></div>
+                </div>
+
+                <div class="skill-group">
+                    <div class="skill-info">
+                        <span><i class="fas fa-laptop"></i> العمل على الكمبيوتر والذكاء الاصطناعي</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="progress-bg"><div class="progress-bar" style="width: 0" data-width="90%"></div></div>
+                </div>
+
+                <div class="skill-group">
+                    <div class="skill-info">
+                        <span><i class="fas fa-camera"></i> التحدث أمام الكاميرا</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="progress-bg"><div class="progress-bar" style="width: 0" data-width="85%"></div></div>
+                </div>
+
+                <div class="skill-group">
+                    <div class="skill-info">
+                        <span><i class="fas fa-tasks"></i> القيادة وتنظيم الفرق</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="progress-bg"><div class="progress-bar" style="width: 0" data-width="90%"></div></div>
+                </div>
+
+                <div class="skill-group">
+                    <div class="skill-info">
+                        <span><i class="fas fa-project-diagram"></i> تصميم العروض التقديمية والتدريب</span>
+                        <span>88%</span>
+                    </div>
+                    <div class="progress-bg"><div class="progress-bar" style="width: 0" data-width="88%"></div></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- تواصل معي -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>تواصل معي</h2>
+            </div>
+            <div class="contact-section">
+                <p style="font-size: 1.2rem; margin-bottom: 20px;">
+                    هل لديك استفسار أو ترغب في التعاون؟ أنا هنا للمساعدة.
+                </p>
+                
+                <button class="contact-btn" onclick="copyToClipboard('Ramaalsabbagh515@gmail.com')">
+                    <i class="fas fa-envelope"></i> Ramaalsabbagh515@gmail.com (نسخ)
+                </button>
+
+                <button class="contact-btn">
+                    <i class="fas fa-map-marker-alt"></i> الأردن - عجلون
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2025 | تم التصميم والتطوير بواسطة راما الصبّاغ</p>
+    </footer>
+
+    <!-- زر العودة للأعلى -->
+    <button id="backToTop" onclick="scrollToTop()"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- =========================================
+       كود JavaScript للتفاعل
+       ملاحظة: لغة JS هي اللغة الرسمية للمتصفحات
+       ========================================= -->
+    <script>
+        // 1. القائمة في الموبايل
+        function toggleMenu() {
+            const nav = document.querySelector('.nav-links');
+            nav.classList.toggle('active');
+        }
+
+        // 2. نسخ البريد الإلكتروني
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert("تم نسخ البريد الإلكتروني بنجاح: " + text);
+            }).catch(err => {
+                console.error('فشل النسخ', err);
+            });
+        }
+
+        // 3. زر العودة للأعلى + تفعيل أنيميشن المهارات
+        const backToTopBtn = document.getElementById("backToTop");
+        const progressBars = document.querySelectorAll('.progress-bar');
+        let skillsAnimated = false;
+
+        window.onscroll = function() {
+            // إظهار زر الصعود
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                backToTopBtn.classList.add("show");
+            } else {
+                backToTopBtn.classList.remove("show");
+            }
+
+            // أنيميشن شرائط المهارات عند الوصول إليها
+            const skillsSection = document.getElementById('skills');
+            const sectionPos = skillsSection.getBoundingClientRect().top;
+            const screenPos = window.innerHeight / 1.3;
+
+            if (sectionPos < screenPos && !skillsAnimated) {
+                progressBars.forEach(bar => {
+                    bar.style.width = bar.getAttribute('data-width');
+                });
+                skillsAnimated = true;
+            }
+        };
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 4. خلفية أوراق الورد 3D (استخدام HTML5 Canvas)
+        const canvas = document.getElementById('petalsCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let petals = [];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Petal {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height - height;
+                this.size = Math.random() * 15 + 10; // حجم الورقة
+                this.speedY = Math.random() * 1.5 + 0.5; // سرعة الهبوط
+                this.speedX = Math.random() * 1 - 0.5;   // سرعة الانزلاق الجانبي
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = (Math.random() - 0.5) * 2;
+                this.flip = 0;
+                this.flipSpeed = Math.random() * 0.03;
+                // ألوان وردية متفاوتة
+                const colors = ['rgba(236, 72, 153, 0.4)', 'rgba(244, 114, 182, 0.5)', 'rgba(253, 226, 243, 0.8)'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(this.y * 0.01); 
+                this.rotation += this.rotationSpeed;
+                this.flip += this.flipSpeed;
+
+                // إعادة تدوير الورقة إذا خرجت من الشاشة
+                if (this.y > height) {
+                    this.y = -20;
+                    this.x = Math.random() * width;
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation * Math.PI / 180);
+                // محاكاة الـ 3D عبر تغيير المقياس (Flip effect)
+                ctx.scale(1, Math.abs(Math.sin(this.flip))); 
+                
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                // رسم شكل بتلة ورد منحنية
+                ctx.moveTo(0, 0);
+                ctx.bezierCurveTo(this.size, -this.size/2, this.size, this.size/2, 0, this.size);
+                ctx.bezierCurveTo(-this.size, this.size/2, -this.size, -this.size/2, 0, 0);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // إنشاء 50 ورقة ورد
+        function initPetals() {
+            for (let i = 0; i < 40; i++) {
+                petals.push(new Petal());
+            }
+        }
+
+        function animatePetals() {
+            ctx.clearRect(0, 0, width, height);
+            petals.forEach(petal => {
+                petal.update();
+                petal.draw();
+            });
+            requestAnimationFrame(animatePetals);
+        }
+
+        initPetals();
+        animatePetals();
+
+    </script>
+</body>
+</html>
